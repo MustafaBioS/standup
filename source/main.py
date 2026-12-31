@@ -33,6 +33,7 @@ def handle_submission(ack, body, view, client, logger):
     ack()
     try:
         user_id = body["user"]["id"]
+        channel_id = view["private_metadata"]
 
         daily_message = view['state']['values']['daily_inp']['daily_inp']['value']
         bi_hourly_message = view['state']['values']['bi_hourly_inp']['bi_hourly_inp']['value']
@@ -42,17 +43,17 @@ def handle_submission(ack, body, view, client, logger):
 
         db.add_standups(daily_message, bi_hourly_message, channel, time, tz)
 
+        client.chat_postEphemeral(
+            channel=channel_id,
+            user=user_id,
+            text="Your standup settings have been saved."
+        )
+
         print(db.list_standups())
+
 
     except Exception as e:
         logger.error(f"Error handling view submission: {e}")
-
-# @app.action("submit_setup")
-# def submit_setup(ack, body, client, logger):
-#     ack()
-#
-#     logger.info(body)
-
 
 if __name__ == "__main__":
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()

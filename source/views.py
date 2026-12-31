@@ -11,6 +11,7 @@ class RenderTemplate:
             "title": {"type": "plain_text", "text": "StandUp Bot"},
             "submit": {"type": "plain_text", "text": "Submit"},
             "close": {"type": "plain_text", "text": "Cancel"},
+            "private_metadata": body["channel_id"],
             "blocks": [
                 {
                     "type": "section",
